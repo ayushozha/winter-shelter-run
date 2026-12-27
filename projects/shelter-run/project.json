@@ -1,0 +1,8 @@
+{
+  "name": "Shelter Run",
+  "pitch": "Plan a compact inspection loop around missing shelter records in San Francisco, log what you find and hand off a clean CSV.",
+  "event": "UrbanForge: Engineering Tomorrow's Cities",
+  "eventUrl": "https://urbanforge.devpost.com/",
+  "film": true,
+  "captions": true
+}

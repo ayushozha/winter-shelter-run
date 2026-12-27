@@ -1,0 +1,17 @@
+{
+  "name": "winter-shelter-run",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plan a compact inspection loop around missing shelter records in San Francisco, log what you find and hand off a clean CSV.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/shelter-run/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/shelter-run/route.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py shelter-run"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
