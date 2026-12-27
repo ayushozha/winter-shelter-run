@@ -1,0 +1,53 @@
+import csv
+from playwright.sync_api import expect
+
+def run(p,narrow,snap,out):
+    q=p.locator
+    def click(id):q('#'+id).click()
+    def frame(name):
+        p.evaluate('scrollTo(0,0)')
+        snap(name,{'search':'#search','count':'#count','export':'#export','stats':'.stats','actions':'.actions','origin':'#markers button:first-child','last':'#markers button:last-child','second':'#markers button:nth-child(2)'})
+    expect(q('#km')).to_have_text('1.34 km')
+    expect(q('#markers button')).to_have_count(6)
+    assert p.evaluate('document.fonts.ready.then(()=>Array.from(document.fonts,f=>f.status).every(s=>s==="loaded"))')
+    frame('plan')
+    click('about')
+    expect(q('#dialog')).to_contain_text('2,268')
+    snap('about')
+    click('close')
+    q('#search').fill('6549')
+    frame('search')
+    q('#results button').first.click()
+    q('#count').select_option('8')
+    expect(q('#km')).to_have_text('2.29 km')
+    frame('eight')
+    q('#count').select_option('6')
+    click('plus');click('minus');click('fit')
+    click('mark-shelter')
+    expect(q('#done')).to_have_text('1 of 6')
+    frame('shelter')
+    q('#markers button').nth(1).click()
+    frame('second')
+    click('mark-unsure')
+    frame('unsure')
+    q('.item').nth(2).click();click('mark-none');click('mark-none')
+    expect(q('#done')).to_have_text('2 of 6')
+    with p.expect_download() as d:click('export')
+    values=list(csv.DictReader(d.value.path().read_text(encoding='utf8').splitlines()))
+    assert len(values)==6 and values[0]['stop_id']=='6549'
+    assert [v['observation'] for v in values]==['shelter','unsure']+['unchecked']*4
+    assert all(v['source_shelter']=='missing' for v in values)
+    p.reload();expect(q('#done')).to_have_text('2 of 6')
+    click('log')
+    snap('log')
+    with p.expect_download() as d:click('all')
+    assert len(d.value.path().read_text().splitlines())==3
+    click('close');click('next')
+    expect(q('#done')).to_have_text('0 of 6')
+    q('#district').select_option('0');expect(q('#area')).to_have_text('Unassigned')
+    q('#district').select_option('10');expect(q('#area')).to_have_text('SF District 10')
+    q('#count').select_option('10')
+    expect(q('#markers button')).to_have_count(10)
+    q('#search').fill('zzzzzzz');expect(q('#results')).to_contain_text('No match')
+    q('#search').fill('Rivera');q('#search').press('Enter')
+    expect(q('#results')).to_be_hidden()

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shelter Run · San Francisco stop audit</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 50 48" aria-hidden="true"><rect width="50" height="48" rx="5" fill="#ff5515"/><path fill="currentColor" d="M8 8H42L46 14V17H42V41H38V17H12V41H8V17H4V14ZM16 28H34V32H31V37H28V32H22V37H19V32H16Z"/></svg>Shelter Run</h1>
+  <div>San Francisco <i>/</i> Muni stop audit</div>
+  <button id="about" aria-label="Method and data sources">?</button>
+  <button id="export" disabled>Export log <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7"/></svg></button>
+</header>
+<main>
+ <div class="map" aria-label="Stop map">
+  <canvas id="canvas" aria-hidden="true"></canvas>
+  <div id="markers"></div>
+  <div id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+   <input type="search" id="search" placeholder="Find a stop or street" aria-label="Find a starting stop or street" autocomplete="off">
+   <div id="results" hidden></div>
+  </div>
+  <details class="legend" open><summary>Map legend</summary><div><b></b> Straight-line loop</div><div><em>#</em> Audit stop</div><div><span></span> Other missing records</div></details>
+  <div class="zoom"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button aria-label="Fit loop" id="fit"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+  <div id="scale"></div>
+  <div id="credit">DataSF · Streets &amp; Muni Stops</div>
+ </div>
+ <aside>
+  <section>
+   <div class="row"><small>Field plan <i>/</i> <span id="serial">01</span></small><button id="next" disabled>Next loop ↗</button></div>
+   <h2 id="area">Sunset District</h2>
+   <div class="row"><select id="district" aria-label="Supervisor district"></select><select id="count" aria-label="Stops per loop"></select></div>
+   <div class="stats"><div><strong id="km">…</strong>Straight-line loop</div><div><strong id="done" role="status">…</strong>Checked</div></div>
+  </section>
+  <ol id="stops"><li>Loading city data…</li></ol>
+  <footer><span id="status">Saved on this device</span><button id="log">All checks (0)</button></footer>
+ </aside>
+</main>
+<dialog id="dialog" aria-labelledby="label"><div class="row"><h2 id="label"></h2><form method="dialog"><button aria-label="Close" id="close">×</button></form></div><div id="body"></div></dialog>
+</body></html>
